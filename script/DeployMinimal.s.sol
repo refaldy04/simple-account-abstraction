@@ -16,8 +16,8 @@ contract DeployMinimal is Script {
         HelperConfig.NetworkConfig memory config = helperConfig.getConfig();
 
         vm.startBroadcast(config.account);
-        MinimalAccount minalAccount = new MinimalAccount(config.entryPoint);
-        minalAccount.transferOwnership(msg.sender);
+        MinimalAccount minimalAccount = new MinimalAccount(config.entryPoint);
+        minimalAccount.transferOwnership(msg.sender);
         vm.stopBroadcast();
         return (helperConfig, minimalAccount);
     }
